@@ -17,6 +17,7 @@ import {
   ChevronRight,
   CreditCard,
   Calendar,
+  Shield,
 } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
@@ -39,11 +40,17 @@ interface SidebarProps {
   userName?: string | null;
   userImage?: string | null;
   userEmail?: string | null;
+  isAdmin?: boolean;
 }
 
-export default function Sidebar({ userName, userImage, userEmail }: SidebarProps) {
+export default function Sidebar({ userName, userImage, userEmail, isAdmin }: SidebarProps) {
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
+
+  const items = [...navItems];
+  if (isAdmin) {
+    items.push({ href: "/dashboard/admin", icon: Shield, label: "Admin" });
+  }
 
   return (
     <>
@@ -83,7 +90,7 @@ export default function Sidebar({ userName, userImage, userEmail }: SidebarProps
 
         {/* Nav Items */}
         <nav className="flex-1 p-3 space-y-1">
-          {navItems.map((item) => {
+          {items.map((item) => {
             const isActive =
               item.href === "/dashboard"
                 ? pathname === "/dashboard"
