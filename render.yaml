@@ -3,9 +3,8 @@ services:
     name: lifeos
     runtime: node
     plan: free
-    buildCommand: npm install && npm run build
+    buildCommand: npm install && npx prisma db push && npm run build
     startCommand: npm run start
-    preDeployCommand: npx prisma db push
     domains:
       - lifeos.flowlytix.in
     envVars:
