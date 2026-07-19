@@ -11,6 +11,7 @@ export const authConfig: NextAuthConfig = {
     Google({
       clientId: process.env.GOOGLE_CLIENT_ID || "placeholder",
       clientSecret: process.env.GOOGLE_CLIENT_SECRET || "placeholder",
+      allowDangerousEmailAccountLinking: true,
     }),
   ],
   callbacks: {
